@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Joyeux Noël</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <audio id="musique" src="musique.mp3" loop preload="auto"></audio>
+    <canvas id="neige"></canvas>
+
+    <section id="accueil" class="ecran actif">
+        <svg id="sapin" viewBox="0 0 200 250" aria-label="Sapin de Noël">
+            <rect x="86" y="205" width="28" height="35" rx="3" fill="#6b4226" />
+            <path d="M100 100 L185 210 Q100 232 15 210 Z" fill="#14523a" />
+            <path d="M100 65 L170 160 Q100 180 30 160 Z" fill="#1b6b47" />
+            <path d="M100 25 L150 110 Q100 128 50 110 Z" fill="#238656" />
+            <path d="M62 104 Q100 120 138 96 M48 153 Q100 175 150 135 M38 200 Q105 225 165 185" stroke="#e8c675"
+                stroke-width="3" fill="none" />
+            <g fill="#c8283c">
+                <circle cx="85" cy="80" r="6" />
+                <circle cx="125" cy="140" r="7" />
+                <circle cx="65" cy="190" r="7" />
+                <circle cx="145" cy="200" r="6" />
+            </g>
+            <g fill="#ffe29a">
+                <circle cx="115" cy="95" r="5" />
+                <circle cx="75" cy="145" r="6" />
+                <circle cx="110" cy="190" r="6" />
+            </g>
+            <path d="M100 4 L106 18 L121 19 L110 29 L113 44 L100 36 L87 44 L90 29 L79 19 L94 18 Z" fill="#f4c95d" />
+        </svg>
+        <button id="btnSapin" class="bouton">Appuie sur le sapin, mon amour</button>
+    </section>
+
+    <section id="jeu" class="ecran">
+        <h1>Choisis une carte</h1>
+        <div id="cartes"></div>
+    </section>
+
+    <section id="fin" class="ecran">
+        <button id="btnFin" class="bouton">Clique dessus</button>
+        <h2 id="messageFin" hidden>Joyeux Noël, je t’aime 🎄❤️</h2>
+    </section>
+
+    <div id="fenetre" hidden>
+        <div id="contenu"></div>
+    </div>
+    <div id="voile"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

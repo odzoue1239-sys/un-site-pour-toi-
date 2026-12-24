@@ -1,0 +1,299 @@
+:root {
+    --or: #e8c675;
+    --rouge: #7d1b2e;
+    --vert: #0d3b2c;
+    --creme: #fff9ee;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: var(--creme);
+    background: radial-gradient(circle at 50% 30%, #1f3b63, #0a1530);
+    overflow-x: hidden;
+}
+
+body.fete {
+    background: radial-gradient(circle at 50% 25%, #17593f, var(--vert) 50%, #061d16);
+}
+
+#neige {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.ecran {
+    display: none;
+    min-height: 100vh;
+    padding: 24px 12px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    text-align: center;
+}
+
+.ecran.actif {
+    display: flex;
+}
+
+#sapin {
+    width: min(75vw, 340px);
+    cursor: pointer;
+    filter: drop-shadow(0 0 25px rgba(255, 226, 154, .35));
+}
+
+#sapin.tremble {
+    animation: tremble .25s linear infinite;
+    transform-origin: bottom;
+}
+
+@keyframes tremble {
+    25% {
+        transform: rotate(-4deg);
+    }
+
+    75% {
+        transform: rotate(4deg);
+    }
+}
+
+.bouton {
+    font: 600 1.15rem "Cormorant Garamond", Georgia, serif;
+    color: #3b2208;
+    cursor: pointer;
+    background: linear-gradient(135deg, #fbe7a8, #d4a441);
+    border: 0;
+    border-radius: 40px;
+    padding: 13px 28px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.bouton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(251, 231, 168, .6);
+}
+
+h1,
+h2 {
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    background: linear-gradient(100deg, #b8892e, #fff0b8, #c9973a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding: 0 8px;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 9vw, 5rem);
+}
+
+h2 {
+    font-size: clamp(2.8rem, 10vw, 6rem);
+    line-height: 1.4;
+}
+
+/* 2 rangées de 6 cartes */
+#cartes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(5px, 1.5vw, 16px);
+    width: min(100%, 900px);
+}
+
+.carte {
+    aspect-ratio: 2 / 3;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    background: var(--rouge) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' fill='none' stroke='%23d9b36a' stroke-width='1.4'%3E%3Crect x='5' y='5' width='90' height='140'/%3E%3Crect x='9' y='9' width='82' height='132' stroke-width='.6'/%3E%3Cpath d='M50 22c-4 9-10 10-17 12 6 8-12 16-7 27 3 7 1 10-5 14 6 4 8 7 5 14-5 11 13 19 7 27 7 2 13 3 17 12 4-9 10-10 17-12-6-8 12-16 7-27-3-7-1-10 5-14-6-4-8-7-5-14 5-11-13-19-7-27-7-2-13-3-17-12z'/%3E%3Cpath d='M12 26q2-15 16-14-9 4-6 10M88 26q-2-15-16-14 9 4 6 10M12 124q2 15 16 14-9-4-6-10M88 124q-2 15-16 14 9-4 6-10'/%3E%3C/svg%3E") center / 100% 100%;
+    color: var(--or);
+    font: 600 clamp(1.1rem, 3.5vw, 2.6rem) "Cormorant Garamond", Georgia, serif;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .45);
+    transition: transform .2s;
+}
+
+.carte:hover:not(:disabled) {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(232, 198, 117, .6);
+}
+
+.carte:disabled {
+    background: #090909;
+    color: #444;
+    cursor: default;
+}
+
+#fenetre {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    background: rgba(3, 12, 9, .92);
+    display: flex;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+#fenetre[hidden] {
+    display: none;
+}
+
+#contenu {
+    margin: auto;
+    max-width: 600px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.message {
+    white-space: pre-line;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    background: var(--creme);
+    color: #3a1c1c;
+    padding: 28px 22px;
+    border-radius: 14px;
+    border: 3px double #c9973a;
+}
+
+/* carte qui se retourne */
+.retourne {
+    width: 180px;
+    animation: retourne .9s ease-in forwards;
+}
+
+@keyframes retourne {
+    35% {
+        transform: rotateY(0);
+    }
+
+    to {
+        transform: rotateY(90deg);
+    }
+}
+
+/* cadeau : couleurs différentes pour chaque carte */
+.cadeau {
+    position: relative;
+    width: 190px;
+    height: 170px;
+    margin-top: 50px;
+    border: 0;
+    cursor: pointer;
+    border-radius: 8px;
+    background: var(--boite);
+    animation: gigote 1.4s ease-in-out infinite;
+}
+
+.cadeau::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -8px;
+    height: 40px;
+    background: var(--boite);
+    filter: brightness(1.2);
+    border-radius: 6px;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, .3);
+}
+
+.cadeau::after {
+    content: "";
+    position: absolute;
+    left: 80px;
+    top: -8px;
+    width: 30px;
+    height: 178px;
+    background: var(--ruban);
+}
+
+.noeud {
+    position: absolute;
+    left: 45px;
+    top: -52px;
+    width: 100px;
+    height: 46px;
+}
+
+.noeud::before,
+.noeud::after {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 22px;
+    top: 12px;
+    border: 12px solid var(--ruban);
+    border-radius: 50% 50% 10% 50%;
+}
+
+.noeud::before {
+    left: 0;
+    transform: rotate(20deg);
+}
+
+.noeud::after {
+    right: 0;
+    transform: scaleX(-1) rotate(20deg);
+}
+
+.etiquette {
+    position: absolute;
+    z-index: 1;
+    left: 20px;
+    bottom: 20px;
+    font-size: 2.4rem;
+}
+
+@keyframes gigote {
+
+    0%,
+    60%,
+    100% {
+        transform: rotate(0);
+    }
+
+    68% {
+        transform: rotate(-7deg) scale(1.05);
+    }
+
+    76% {
+        transform: rotate(7deg);
+    }
+
+    84% {
+        transform: rotate(-4deg);
+    }
+
+    92% {
+        transform: rotate(3deg);
+    }
+}
+
+#voile {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity .8s;
+}
+
+#voile.visible {
+    opacity: 1;
+}
